@@ -11,3 +11,10 @@ test("PayPal link carries the exact tip amount", () => {
     assert.strictEqual(q.get("currency_code"), "USD");
   }
 });
+
+test("PayPal link reports the payment to the advent stocking", () => {
+  const q = new URL(paypalUrl(41, "slots")).searchParams;
+  assert.strictEqual(q.get("notify_url"), "https://advent.malice.love/hook/paypal");
+  assert.strictEqual(q.get("custom"), "slots");
+  assert.strictEqual(q.get("item_name"), "Cosplay fund tip");
+});

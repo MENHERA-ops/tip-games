@@ -2,8 +2,14 @@
 (function(g){
   const PAYPAL_ID = "GCA6LB3DXBTAU"; // merchant account ID, keeps the email out of the page
   const PAYPAL_BIZ = "https://paypal.biz/menheramalice";
-  function paypalUrl(amount){
-    return "https://www.paypal.com/cgi-bin/webscr?" + new URLSearchParams({cmd:"_xclick", business:PAYPAL_ID, amount:String(amount), currency_code:"USD", item_name:"Cosplay fund tip", no_shipping:"1"}).toString();
+  // PayPal reports each finished payment to the advent site, which adds it to the shared stocking
+  // (the hook checks every report with PayPal before counting it). custom = which game it came from.
+  const NOTIFY_URL = "https://advent.malice.love/hook/paypal";
+  function gameName(){
+    try{ return (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index"; }catch(e){ return "games"; }
+  }
+  function paypalUrl(amount, game){
+    return "https://www.paypal.com/cgi-bin/webscr?" + new URLSearchParams({cmd:"_xclick", business:PAYPAL_ID, amount:String(amount), currency_code:"USD", item_name:"Cosplay fund tip", no_shipping:"1", notify_url:NOTIFY_URL, custom:String(game || gameName()).slice(0, 24)}).toString();
   }
   // Multi-round play: a small counter button cycles 1/3/5/10 rounds. start() plays that many
   // games back to back; each game reports its amount with done(amt); after the last one

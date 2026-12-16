@@ -1,16 +1,10 @@
-// Shared by every page: PayPal tip links and iframe auto-height for the Carrd embed.
+// Shared by every page: Throne tip links and iframe auto-height for the Carrd embed.
 (function(g){
-  const PAYPAL_ID = "GCA6LB3DXBTAU"; // merchant account ID, keeps the email out of the page
-  const PAYPAL_BIZ = "https://paypal.biz/menheramalice";
-  // PayPal reports each finished payment to the advent site, which adds it to the shared stocking
-  // (the hook checks every report with PayPal before counting it). custom = which game it came from.
-  const NOTIFY_URL = "https://advent.malice.love/hook/paypal";
-  function gameName(){
-    try{ return (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index"; }catch(e){ return "games"; }
-  }
-  function paypalUrl(amount, game){
-    return "https://www.paypal.com/cgi-bin/webscr?" + new URLSearchParams({cmd:"_xclick", business:PAYPAL_ID, amount:String(amount), currency_code:"USD", item_name:"Cosplay fund tip", no_shipping:"1", notify_url:NOTIFY_URL, custom:String(game || gameName()).slice(0, 24)}).toString();
-  }
+  // Tips go through Throne (gifts toward cosplay items on the wishlist). Throne can't prefill an
+  // amount, so the game shows the picked amount and the button opens the Throne page. Throne gifts
+  // reach the advent stocking through the Throne webhook on the advent site.
+  const TIP_PAGE = "https://throne.com/malice_msgk";
+  function tipUrl(){ return TIP_PAGE; }
   // Multi-round play: a small counter button cycles 1/3/5/10 rounds. start() plays that many
   // games back to back; each game reports its amount with done(amt); after the last one
   // onTotal(sum, results) fires. Tapping the counter mid-run stops after the current game.
@@ -77,7 +71,7 @@
   function tallyText(results){
     return results.map(v => "$" + v).join(" + ") + " = $" + results.reduce((a, b) => a + b, 0);
   }
-  const api = {PAYPAL_BIZ, paypalUrl, multiRun, tallyText};
+  const api = {TIP_PAGE, tipUrl, multiRun, tallyText};
   if(typeof module !== "undefined") module.exports = api;
   if(typeof window === "undefined") return;
   g.TipGames = api;

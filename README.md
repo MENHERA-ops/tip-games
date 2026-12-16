@@ -1,6 +1,6 @@
 # Tip Games
 
-MALICE arcade: a game-select lobby with two spin-to-tip games for the cosplay fund. Spinning is free; tips are optional and go through PayPal.
+MALICE arcade: a game-select lobby with two spin-to-tip games for the cosplay fund. Spinning is free; tips are optional and go through Throne.
 
 - `index.html` - lobby (pick a game)
 - `slots.html` - Hime-sama Slots (amount x multiplier, + respins)
@@ -14,6 +14,6 @@ To embed in Carrd: add an Embed element (Code, Inline) and paste the contents of
 
 Multi-play: the small counter button next to each game's main button cycles 1 / 3 / 5 / 10 rounds. Those rounds play back to back and the suggested tip becomes their total, with the breakdown shown under it. Tap the counter mid-run to stop after the current round. The logic lives in `TipGames.multiRun` in `shared.js`.
 
-To change the PayPal account, edit `PAYPAL_ID` in `shared.js`.
+To change the tip page, edit `TIP_PAGE` in `shared.js`.
 
 Tests: `node --test`

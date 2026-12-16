@@ -127,9 +127,9 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 
   <section class="panel" id="payPanel" hidden aria-labelledby="payTitle">
     <div class="row"><span class="label" id="payTitle">Ready to tip</span><span class="nums" id="owedTxt">$0</span></div>
-    <a class="paybtn" id="payLink" href="#" target="_blank" rel="noopener">Tip $0 with PayPal</a>
+    <a class="paybtn" id="payLink" href="#" target="_blank" rel="noopener">Tip $0 on Throne</a>
     <div class="row"><span class="note" id="payUrl"></span><button class="ghost" id="clearOwed" type="button">Not now</button></div>
-    <p class="note">Link not working? Tip on <a id="bizLink" href="#" target="_blank" rel="noopener" style="color:var(--pink-soft)">my PayPal page</a> and enter <span id="owedTxt2">$0</span> yourself.</p>
+    <p class="note">Link not working? Tip on <a id="bizLink" href="#" target="_blank" rel="noopener" style="color:var(--pink-soft)">my Throne</a> and enter <span id="owedTxt2">$0</span> yourself.</p>
   </section>
 
   <section class="panel" aria-labelledby="totalTitle">
@@ -150,7 +150,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
   </section>
 
   <p class="note">Tips go toward fabric, wigs, props and con trips. Thank you for supporting my work ♡</p>
-  <p class="note">Spinning is free and never charges you. You only tip if you choose to pay through PayPal.</p>
+  <p class="note">Spinning is free and never charges you. You only tip if you choose to gift through Throne.</p>
 </div>
 
 <script src="shared.js"></script>
@@ -266,11 +266,11 @@ input[type=range]{width:100%;accent-color:var(--pink)}
     const owed = state.owed||0;
     $("payPanel").hidden = spinning || owed<=0;
     if(owed>0){
-      const url = TipGames.paypalUrl(owed);
+      const url = TipGames.tipUrl(owed);
       $("owedTxt").textContent = "$"+owed;
       $("owedTxt2").textContent = "$"+owed;
       $("payLink").href = url;
-      $("payLink").textContent = `Tip $${owed} with PayPal`;
+      $("payLink").textContent = `Tip $${owed} on Throne`;
       $("payUrl").textContent = url;
       $("clearOwed").textContent = state.paidClicked ? "Done" : "Not now";
     }
@@ -303,7 +303,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
   function spin(forced){
     if(rollDay()){ $("hub").innerHTML = "tip<br>me ♡"; render(); }
     if(spinning || respinPending || state.paused) return false;
-    // they already opened PayPal for the old total; start a new one
+    // they already opened Throne for the old total; start a new one
     if(state.paidClicked){ state.owed = 0; state.paidClicked = false; }
     if(!store.get("tipwheel_seen", false)){
       store.set("tipwheel_seen", true);
@@ -448,8 +448,8 @@ input[type=range]{width:100%;accent-color:var(--pink)}
     multiBtn.classList.toggle("on", multi.running && multi.count > 1);
   }
   $("spinBtn").addEventListener("click", play);
-  // keep the amount on screen after opening PayPal so the fallback still shows it; cleared on Done or next spin
-  $("payLink").addEventListener("click", ()=>{ state.paidClicked = true; $("result").textContent = "PayPal opened in a new tab. Thank you ♡"; render(); });
+  // keep the amount on screen after opening Throne so the fallback still shows it; cleared on Done or next spin
+  $("payLink").addEventListener("click", ()=>{ state.paidClicked = true; $("result").textContent = "Throne opened in a new tab. Thank you ♡"; render(); });
   $("clearOwed").addEventListener("click", ()=>{ state.owed = 0; state.paidClicked = false; render(); });
   // Hidden picker: double-tap or long-press the hub to choose your own amount
   const chips = $("chips");
@@ -476,7 +476,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
   hub.addEventListener("click", ()=>{ const n=Date.now(); if(n-lastTap<350){ togglePicker(); lastTap=0; } else lastTap=n; });
   hub.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); togglePicker(); } });
   $("pause").addEventListener("change", e=>{ state.paused = e.target.checked; $("result").textContent = state.paused ? "Paused. Turn it back on whenever you like." : "Welcome back ♡"; render(); });
-  $("bizLink").href = TipGames.PAYPAL_BIZ;
+  $("bizLink").href = TipGames.TIP_PAGE;
   $("reset").addEventListener("click", ()=>{ state.spent=0; state.last=0; state.log=[]; state.owed=0; state.paidClicked=false; $("result").textContent="Fresh start. Spin away ♡"; $("hub").innerHTML="tip<br>me ♡"; render(); });
 
   draw(); render();

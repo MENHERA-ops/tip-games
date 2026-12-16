@@ -268,9 +268,9 @@ footer a{color:var(--lilac)}
     </div>
     <p class="yours" id="yours">you picked <b>$0</b>. no pressure, ever ~</p>
     <div class="paybox">
-      <a class="paybtn off" id="payLink" href="https://paypal.biz/menheramalice" target="_blank" rel="noopener">$0 picked ~ no tip needed</a>
+      <a class="paybtn off" id="payLink" href="https://throne.com/malice_msgk" target="_blank" rel="noopener">$0 picked ~ no tip needed</a>
       <p class="payurl" id="payUrl" hidden></p>
-      <p class="fallback">link not working? tip on <a href="https://paypal.biz/menheramalice" target="_blank" rel="noopener">malice's PayPal page</a> and enter <b id="owed2">ur amount</b> urself. dealing is free and never charges you.</p>
+      <p class="fallback">link not working? tip on <a href="https://throne.com/malice_msgk" target="_blank" rel="noopener">malice's Throne</a> and enter <b id="owed2">ur amount</b> urself. dealing is free and never charges you.</p>
       <p class="fallback">other ways: <a href="https://ko-fi.com/malice_msgk" target="_blank" rel="noopener">ko-fi</a> · <a href="https://throne.com/malice_msgk" target="_blank" rel="noopener">throne</a></p>
     </div>
   </section>
@@ -558,15 +558,15 @@ footer a{color:var(--lilac)}
   dealBtn.addEventListener('click',play);
   $('soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'sound on':'sound off';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)beep(988,0,.1);});
 
-  // ---- tip choice + PayPal payouts (same as the other games) ----
-  const PAYPAL_BIZ=TipGames.PAYPAL_BIZ;
+  // ---- tip choice + Throne link (same as the other games) ----
+  const TIP_PAGE=TipGames.TIP_PAGE;
   const chips=[...document.querySelectorAll('.chip')],custom=$('customAmt'),yours=$('yours'),payLink=$('payLink'),payUrl=$('payUrl'),owed2=$('owed2');
   function updatePay(v){
-    if(v>0){const url=TipGames.paypalUrl(v);
-      payLink.href=url;payLink.textContent='tip $'+v+' with PayPal';payLink.classList.remove('off');payLink.removeAttribute('aria-disabled');payUrl.textContent=url;payUrl.hidden=false;owed2.textContent='$'+v;}
-    else{payLink.href=PAYPAL_BIZ;payLink.textContent='$0 picked ~ no tip needed';payLink.classList.add('off');payLink.setAttribute('aria-disabled','true');payUrl.hidden=true;owed2.textContent='ur amount';}
+    if(v>0){const url=TipGames.tipUrl(v);
+      payLink.href=url;payLink.textContent='tip $'+v+' on Throne';payLink.classList.remove('off');payLink.removeAttribute('aria-disabled');payUrl.textContent=url;payUrl.hidden=false;owed2.textContent='$'+v;}
+    else{payLink.href=TIP_PAGE;payLink.textContent='$0 picked ~ no tip needed';payLink.classList.add('off');payLink.setAttribute('aria-disabled','true');payUrl.hidden=true;owed2.textContent='ur amount';}
   }
-  payLink.addEventListener('click',e=>{if(payLink.classList.contains('off')){e.preventDefault();return;}quip.textContent='PayPal opened in a new tab... thank u, piggy ♡';face.src=FACE_SMILE;});
+  payLink.addEventListener('click',e=>{if(payLink.classList.contains('off')){e.preventDefault();return;}quip.textContent='Throne opened in a new tab... thank u, piggy ♡';face.src=FACE_SMILE;});
   function renderYours(v){updatePay(v);yours.innerHTML=v>0?'you picked <b>$'+v+'</b>. change it anytime, it\'s all ur choice ~':'you picked <b>$0</b>. no pressure, ever ~';}
   function choose(v){const m=chips.some(c=>+c.dataset.v===v);chips.forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.v===v)));custom.value=m?'':v;renderYours(v);}
   chips.forEach(c=>c.addEventListener('click',()=>choose(+c.dataset.v)));
